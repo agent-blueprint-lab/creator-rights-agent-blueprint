@@ -1,5 +1,7 @@
 # Creator Rights Agent Blueprint
 
+English | [简体中文](README.zh-CN.md)
+
 A platform-neutral reference design for a conversational workflow that helps creators organize authorship claims, version history, supporting materials, consent, and submission readiness.
 
 This repository is a technical blueprint. It does **not** register rights, issue certificates, verify ownership, connect to a real provider, or provide legal advice.
@@ -26,6 +28,8 @@ This repository is a technical blueprint. It does **not** register rights, issue
 - `schemas/material.schema.json`: material metadata and binding schema.
 - `examples/demo-case.json`: synthetic literary-work example.
 - `tests/scenarios.md`: functional and safety test set.
+
+Chinese translations are available through `README.zh-CN.md` and the linked `*.zh-CN.md` documents. JSON Schema field names remain in English so implementations use one stable contract.
 
 ## Design principles
 
