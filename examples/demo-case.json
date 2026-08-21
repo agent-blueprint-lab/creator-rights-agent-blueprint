@@ -1,0 +1,21 @@
+{
+  "case_id": "demo_rights_001",
+  "state": "MATERIAL_PLAN",
+  "draft_version": 2,
+  "work": {
+    "category": "text",
+    "title": "A Synthetic Story",
+    "summary": "A fictional example used only to demonstrate the workflow."
+  },
+  "claims": {
+    "applicant_ref": "party_demo_01",
+    "rights_holder_refs": ["party_demo_01"],
+    "basis": "original_creation"
+  },
+  "material_ids": [],
+  "confirmation": {
+    "confirmed": false,
+    "draft_version": 2,
+    "confirmed_at": null
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/rights-case.schema.json",
+  "title": "RightsCase",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["case_id", "state", "draft_version", "work", "claims", "confirmation"],
+  "properties": {
+    "case_id": {"type": "string", "pattern": "^[a-zA-Z0-9_-]{8,64}$"},
+    "state": {"enum": ["INTAKE", "DETAILS", "DRAFT", "DECLARATION", "MATERIAL_PLAN", "MATERIAL_BINDING", "ESTIMATE", "PREVIEW", "SUBMIT", "DELIVER", "HANDOFF"]},
+    "draft_version": {"type": "integer", "minimum": 1},
+    "work": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["category", "title", "summary"],
+      "properties": {
+        "category": {"enum": ["text", "image", "photograph", "audio", "video", "design", "software", "other"]},
+        "title": {"type": "string", "maxLength": 200},
+        "summary": {"type": "string", "maxLength": 2000}
+      }
+    },
+    "claims": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["applicant_ref", "rights_holder_refs", "basis"],
+      "properties": {
+        "applicant_ref": {"type": "string"},
+        "rights_holder_refs": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "basis": {"enum": ["original_creation", "assignment", "employment", "commission", "license", "other"]}
+      }
+    },
+    "material_ids": {"type": "array", "items": {"type": "string"}, "maxItems": 200},
+    "confirmation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["confirmed", "draft_version"],
+      "properties": {
+        "confirmed": {"type": "boolean"},
+        "draft_version": {"type": "integer", "minimum": 1},
+        "confirmed_at": {"type": ["string", "null"], "format": "date-time"}
+      }
+    }
+  }
+}

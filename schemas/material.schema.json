@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/material.schema.json",
+  "title": "Material",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["material_id", "stage", "filename", "media_type", "scan_status", "storage_ref"],
+  "properties": {
+    "material_id": {"type": "string"},
+    "stage": {"enum": ["concept", "early_draft", "revision", "final", "publication", "other"]},
+    "filename": {"type": "string", "maxLength": 255},
+    "media_type": {"type": "string", "maxLength": 100},
+    "size_bytes": {"type": "integer", "minimum": 0},
+    "scan_status": {"enum": ["pending", "clean", "rejected", "error"]},
+    "storage_ref": {"type": "string"},
+    "content_digest": {"type": ["string", "null"]},
+    "user_description": {"type": ["string", "null"], "maxLength": 1000}
+  }
+}
